@@ -1,0 +1,1 @@
+Welcome to the dota2-api wiki!
