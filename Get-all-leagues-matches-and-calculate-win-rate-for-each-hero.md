@@ -1,7 +1,7 @@
 We want to get some league statistic for each hero. For this time we calculate win rate.
 > Code on this page just shows the way and isn't canonical example of the  best code writing practices.
 
-````php
+```php
 <?php
 require_once('config.php');
 $matches_mapper_web = new matches_mapper_web();
@@ -84,5 +84,5 @@ foreach($heroes as $hero_id=>$hero_stats) {
     echo '<tr><td>'.($heroes_data[$hero_id]['localized_name']?$heroes_data[$hero_id]['localized_name']:$hero_id).'</td><td>'.($hero_stats['wins']+$hero_stats['loses']).'</td><td>'.$hero_stats['wins'].'</td><td>'.round($hero_stats['wins']/($hero_stats['wins']+$hero_stats['loses'])*100, 2).'</td></tr>';
 }
 echo '</table>';
-````
+```
 Thats all - we got what we want
