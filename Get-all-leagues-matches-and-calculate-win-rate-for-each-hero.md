@@ -32,7 +32,7 @@ while (!$all_are_loaded) {
         }
     }
 }
-// Load info about heroes 
+// Load info about heroes (better to do this one time and save received data and avoid to many API-requests)
 $heroes_mapper = new heroes_mapper();
 $heroes_data = $heroes_mapper->load();
 
