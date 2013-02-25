@@ -36,7 +36,7 @@ while (!$all_are_loaded) {
 $heroes_mapper = new heroes_mapper();
 $heroes_data = $heroes_mapper->load();
 
-// Load info about matches from our local db
+// Loads info about matches from our local db
 $matches_mapper_db = new matches_mapper_db();
 $matches = $matches_mapper_db->set_league_id(29)->load(); // 29 - league identifier (Star Series V)
 /*
