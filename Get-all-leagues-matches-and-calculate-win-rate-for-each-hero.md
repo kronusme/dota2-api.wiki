@@ -48,7 +48,7 @@ $heroes = array();
 foreach($matches as $match) {
     // Gets all slots from the match
     $slots = $match->get_all_slots();
-    // Process each slot
+    // Processes each slot
     foreach($slots as $slot) {
         // If such a hero appears first time we have to make "basic initialization"
         if (!isset($heroes[$slot->get('hero_id')])) {
