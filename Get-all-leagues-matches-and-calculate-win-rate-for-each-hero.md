@@ -6,8 +6,8 @@ We want to get some league statistic for each hero. For this time we calculate w
 require_once('config.php');
 $matches_mapper_web = new matches_mapper_web();
 $matches_mapper_web->set_league_id(29); // 29 - league identifier (Star Series V)
-// Load matches info and save them to database
-// This part can be moved to separate file
+// Loads matches info and saves them to database
+// This part can be moved to a separate file
 $last_match_id = null;
 $all_are_loaded = false;
 while (!$all_are_loaded) {
@@ -32,25 +32,25 @@ while (!$all_are_loaded) {
         }
     }
 }
-// Load info about heroes (better to do this one time and save received data and avoid to many API-requests)
+// Loads info about heroes(will be better to do this once, to save received data and to avoid to many API-requests too many API-requests)
 $heroes_mapper = new heroes_mapper();
 $heroes_data = $heroes_mapper->load();
 
-// Load info about matches from the our local db
+// Load info about matches from our local db
 $matches_mapper_db = new matches_mapper_db();
 $matches = $matches_mapper_db->set_league_id(29)->load(); // 29 - league identifier (Star Series V)
 /*
- * array with win rates statistic
+ *  array of win rates statistics
  * format: key - hero_id, value - array ('wins'=>..., 'loses'=>...)
  */
 $heroes = array(); 
-// Process each match
+// Processes each match
 foreach($matches as $match) {
-    // Get all slots from the match
+    // Gets all slots from the match
     $slots = $match->get_all_slots();
     // Process each slot
     foreach($slots as $slot) {
-        // If such hero appears first time we have to make "basic initialization"
+        // If such a hero appears first time we have to make "basic initialization"
         if (!isset($heroes[$slot->get('hero_id')])) {
             $heroes[$slot->get('hero_id')] = array('wins' => 0, 'loses' => 0);
         }
@@ -63,7 +63,7 @@ foreach($matches as $match) {
         }
     }
 }
-// We want to sort our heroes statistic by number of matches desc
+// We want to sort our heroes statistics by number of matches desc
 function cmp($a, $b) {
     $c_a = $a['wins'] + $a['loses'];
     $c_b = $b['wins'] + $b['loses'];
