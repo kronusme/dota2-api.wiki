@@ -12,7 +12,7 @@ $last_match_id = null;
 $all_are_loaded = false;
 while (!$all_are_loaded) {
     if (!is_null($last_match_id)) {
-        $matches_mapper_web->set_start_at_match_id($last_match_id + 1);
+        $matches_mapper_web->set_start_at_match_id($last_match_id - 1);
     }
     $matches_short_info = $matches_mapper_web->load();
     $matches = array();
