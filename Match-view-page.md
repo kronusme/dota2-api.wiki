@@ -1,5 +1,7 @@
+## Intro
 Let's write code for pages like Dotabuff does. All we need - our API code and styling for it. For styling (just as example) I took code from dota2.com site.
-## [DEMO](http://kronus.me/cn/dota2/match.php)
+## DEMO
+[Click here](http://kronus.me/cn/dota2/match.php)
 ## Coding
 CSS-files:
 ```html
@@ -41,7 +43,7 @@ if (isset($_GET['match_id'])) {
 $match_mapper_web = new match_mapper_web($match_id);
 $match = $match_mapper_web->load();
 if (is_null($match)) {
-    // in you project you should use more correct abort execution
+    // you should use more correct abort execution in your project
     die('<p>Match does not exists.</p>');
 }
 $players_mapper_web = new players_mapper_web();
@@ -186,7 +188,7 @@ $match_mapper_web = new match_mapper_web($match_id);
 $match = $match_mapper_web->load();
 
 if (is_null($match)) {
-    // in you project you should use more correct abort execution
+    // you should use more correct abort execution in your project
     die('<p>Match does not exists.</p>');
 }
 
