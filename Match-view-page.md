@@ -72,6 +72,9 @@ $mods->parse();
 
 $lobbies = new lobbies();
 $lobbies->parse();
+
+$regions = new regions();
+$regions->parse();
 ```
 Title:
 ```php
@@ -80,6 +83,7 @@ Title:
 Common match info:
 ```php
 <p>Game Mode - <?php echo $mods->get_field_by_id($match->get('game_mode'), 'name'); ?></p>
+<p>Region - <?php echo $regions->get_field_by_id($match->get('cluster'), 'name'); ?></p>
 <p>Start Time - <?php echo gmdate('d M Y, H:i:s', strtotime($match->get('start_time'))); ?></p>
 <p>Lobby Type - <?php echo $lobbies->get_field_by_id($match->get('lobby_type'), 'name'); ?></p>
 <p>Duration - <?php echo gmdate('H:i:s', $match->get('duration')); ?></p>
@@ -188,7 +192,7 @@ $match_mapper_web = new match_mapper_web($match_id);
 $match = $match_mapper_web->load();
 
 if (is_null($match)) {
-    // you should use more correct abort execution in your project
+    // in you project you should use more correct abort execution
     die('<p>Match does not exists.</p>');
 }
 
@@ -217,6 +221,8 @@ $mods->parse();
 $lobbies = new lobbies();
 $lobbies->parse();
 
+$regions = new regions();
+$regions->parse();
 
 ?>
 
@@ -266,6 +272,7 @@ $lobbies->parse();
                                     <h3>Match #<?php echo $match_id; ?> (<?php if($match->get('radiant_win')){echo 'Radiant';}else{echo 'Dire';} echo ' victory'; ?>)</h3>
                                     <div class="common-stats">
                                         <p>Game Mode - <?php echo $mods->get_field_by_id($match->get('game_mode'), 'name'); ?></p>
+                                        <p>Region - <?php echo $regions->get_field_by_id($match->get('cluster'), 'name'); ?></p>
                                         <p>Start Time - <?php echo gmdate('d M Y, H:i:s', strtotime($match->get('start_time'))); ?></p>
                                         <p>Lobby Type - <?php echo $lobbies->get_field_by_id($match->get('lobby_type'), 'name'); ?></p>
                                         <p>Duration - <?php echo gmdate('H:i:s', $match->get('duration')); ?></p>
