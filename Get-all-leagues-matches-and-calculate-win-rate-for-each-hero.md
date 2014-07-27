@@ -4,6 +4,12 @@ We want to get some league statistic for each hero. For this time we calculate w
 ```php
 <?php
 require_once('config.php');
+
+$leagues_mapper_web = new leagues_mapper_web();
+$leagues = $leagues_mapper_web->load();
+$leagues_mapper_db = new leagues_mapper_db();
+$leagues_mapper_db->save($leagues[29]);
+
 $matches_mapper_web = new matches_mapper_web();
 $matches_mapper_web->set_league_id(29); // 29 - league identifier (Star Series V)
 // Loads matches info and saves them to database
@@ -43,7 +49,7 @@ $matches = $matches_mapper_db->set_league_id(29)->load(); // 29 - league identif
  *  array of win rates statistics
  * format: key - hero_id, value - array ('wins'=>..., 'loses'=>...)
  */
-$heroes = array(); 
+$heroes = array();
 // Processes each match
 foreach($matches as $match) {
     // Gets all slots from the match
